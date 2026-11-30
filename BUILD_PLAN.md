@@ -4,7 +4,7 @@ This is the step-by-step plan for building the system described in
 [BOOKING_ARCHITECTURE.md](BOOKING_ARCHITECTURE.md). We build one phase at a time.
 Each phase ends with something you can run and test.
 
-Status: **Agreed on 2026-11-26.** Current phase: **Phase 1**.
+Status: **Agreed on 2026-11-26.** Current phase: **Phase 2**.
 
 ---
 
@@ -143,7 +143,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - `.gitignore`, git repository, first commit, private GitHub repo (personal account).
 - **You learn:** git basics, what to never commit.
 
-### [ ] Phase 1 — Monorepo skeleton and the first route
+### [x] Phase 1 — Monorepo skeleton and the first route
 - pnpm workspace at the root (`pnpm-workspace.yaml`) containing `booking-app/`.
 - `booking-app`: Next.js (App Router) + TypeScript + Tailwind + shadcn/ui + ESLint + Prettier.
 - First shared building blocks: `lib/http.ts` (`ok` / `fail`), `lib/errors.ts` (`AppError`),
