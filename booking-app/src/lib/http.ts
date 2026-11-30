@@ -1,3 +1,5 @@
+//Every API answeres in the same {success, ...} shape
+
 import { NextResponse } from "next/server";
 
 export const ok = <T extends object>(data: T, status = 200) =>

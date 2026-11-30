@@ -1,3 +1,4 @@
+//AppError safely tells the user what when wrong, 404, 409..
 export class AppError extends Error {
   status: number;
 
