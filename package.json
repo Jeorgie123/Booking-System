@@ -1,7 +1,10 @@
 {
   "name": "booking-system",
   "private": true,
-  "scripts": {},
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -9,5 +12,8 @@
       "onFail": "download"
     }
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "prettier": "^3.10.1"
+  }
 }
