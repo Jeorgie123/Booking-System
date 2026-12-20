@@ -33,6 +33,7 @@ You (developer) ── one codebase
 |---|---|---|
 | Tenancy | **One copy per client** (single business per deployment) | Target is 2–3 business owners. Each has its own booking website (e.g. `sunrise-tennis.com`) and customers only see that one business, so data never needs to be shared. Simpler code, strongest separation, best for learning. Revisit if we expect more than ~5 clients or a single site listing all businesses. |
 | Hosting for 2–3 clients | All copies share **one MongoDB Atlas cluster** (separate database + database user each) and **one server** (separate docker-compose stack each) | Keeps cost low without mixing data. Set up in Phase 14. |
+| Local ports (dev machine) | Non-default host ports so this personal project can run alongside a work project: MongoDB **27018**, Redis **6380**, Redpanda **19093**, Redpanda Console **8081**. Docker Compose project name `booking-system`. | The same machine runs a work project on the standard ports (27017, 6379, 9092/19092, 8080). Ports inside containers stay standard. |
 | Sports / courts | **Not hard-coded.** Each owner creates their own courts (sport, hours, price) in the admin pages. | We don't know the clients' courts yet; the same code must work for badminton, basketball, tennis, or a mix. |
 | What is booked | **Courts** (tennis, badminton, basketball…) | — |
 | Courts per venue | **Many.** One venue (the client) has Court 1, Court 2, Court 3… | A venue owner runs several courts at once. |

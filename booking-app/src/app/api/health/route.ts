@@ -4,6 +4,7 @@ import { AppError } from "@/lib/errors";
 import { createRouteLogger } from "@/utils/logger";
 import { handleRouteError } from "@/utils/handleRouteError";
 
+//is the app alive? Docker and monitoring will call it
 export async function GET() {
   await connection();
   const log = createRouteLogger("health", "GET");

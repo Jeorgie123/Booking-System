@@ -1,3 +1,5 @@
+
+//JSON logs with a requestID, Real bugs are logged but never shown to the user
 import type { RouteLogger } from "@/utils/logger";
 
 export function handleRouteError(err: unknown, log: RouteLogger) {
