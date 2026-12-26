@@ -4,7 +4,7 @@ This is the step-by-step plan for building the system described in
 [BOOKING_ARCHITECTURE.md](BOOKING_ARCHITECTURE.md). We build one phase at a time.
 Each phase ends with something you can run and test.
 
-Status: **Agreed on 2026-11-26.** Current phase: **Phase 2**.
+Status: **Agreed on 2026-11-26.** Current phase: **Phase 3**.
 
 ---
 
@@ -154,9 +154,10 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - **Run/test:** `pnpm dev` → open `http://localhost:3000/api/health`; `pnpm test`; `pnpm lint`.
 - **You learn:** monorepos, Next.js App Router folders, the route → response envelope pattern.
 
-### [ ] Phase 2 — MongoDB
+### [x] Phase 2 — MongoDB
 - `docker-compose.yml` with **only** `mongo` (single-node replica set, needed for transactions).
-- `lib/mongo/` singleton, `collections.ts` getters, `ensureIndexes.ts`.
+- `lib/mongo/` singleton, `collectionNames.ts` + `collections.ts` getters.
+  (`ensureIndexes.ts` moved to Phase 4, when the first collections that need indexes exist.)
 - `.env.example` for booking-app (`MONGODB_URI`, `MONGODB_DB`, `VENUE_ID`, …names only).
 - `venue-settings` document + the startup check that `venueId` matches `VENUE_ID`.
 - `/api/health` now also checks the database.
@@ -176,6 +177,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done
 
 ### [ ] Phase 4 — Courts, opening hours, closures (staff side)
 - DAL: `lib/dal/courts`, `lib/dal/opening-hours`, `lib/dal/closures`.
+- `lib/mongo/ensureIndexes.ts`: the first indexes (e.g. opening hours by `courtId` + `weekday`).
 - Services + API routes: create/edit/deactivate courts (including hourly rate and min/max booking
   length), set weekly opening hours, add closures. Staff and admin can do this.
 - zod schemas, `(admin)` dashboard pages using React Query + react-hook-form.
