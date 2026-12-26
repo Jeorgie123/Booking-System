@@ -1,4 +1,5 @@
 import { MongoClient } from "mongodb";
+import { verifyVenue } from "@/lib/mongo/verifyVenue";
 
 declare global {
   var _mongo: Promise<MongoClient> | undefined;
@@ -26,5 +27,7 @@ export async function getDb() {
   if (!dbName) throw new Error("MONGODB_DB is not set");
 
   const client = await getClient();
-  return client.db(dbName);
+  const db = client.db(dbName);
+  await verifyVenue(db);
+  return db;
 }
