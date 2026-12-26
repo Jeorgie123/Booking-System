@@ -1,5 +1,6 @@
 import type { Db } from "mongodb";
 import type { VenueSettingsDB } from "@/lib/dal/venue-settings/venue-settings.types";
+import { COLLECTIONS } from "@/lib/mongo/collectionNames";
 
 declare global {
   var _venueCheck: Promise<void> | undefined;
@@ -17,7 +18,7 @@ async function checkVenue(db: Db): Promise<void> {
   const venueId = process.env.VENUE_ID;
   if (!venueId) throw new Error("VENUE_ID is not set");
 
-  const settings = db.collection<VenueSettingsDB>("venue-settings");
+  const settings = db.collection<VenueSettingsDB>(COLLECTIONS.venueSettings);
   const existing = await settings.findOne({});
 
   if (!existing) {
