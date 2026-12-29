@@ -40,11 +40,11 @@ export default function SignInPage() {
       <h1 className="text-2xl font-bold">Sign in</h1>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        so ba
         <div className="flex flex-col gap-2">
           <Label htmlFor="email">Email</Label>
           <Input id="email" name="email" type="email" autoComplete="email" required />
         </div>
-
         <div className="flex flex-col gap-2">
           <Label htmlFor="password">Password</Label>
           <Input
@@ -55,13 +55,11 @@ export default function SignInPage() {
             required
           />
         </div>
-
         {error && (
           <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
         )}
-
         <Button type="submit" disabled={pending}>
           {pending ? "Signing in..." : "Sign in"}
         </Button>

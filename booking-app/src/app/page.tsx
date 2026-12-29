@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { UserMenu } from "@/features/auth/UserMenu";
+import { UserMenu } from "@/features/auth/components/UserMenu";
 
 export default function HomePage() {
   return (

@@ -32,7 +32,7 @@ export function UserMenu() {
   return (
     <div className="flex items-center gap-3 text-sm">
       <span>
-        Signed in as <strong>{session.user.name}</strong> ({session.user.role})
+        Signed in as <strong>{session.user.email}</strong> ({session.user.role})
       </span>
       <Button variant="outline" size="sm" onClick={handleSignOut}>
         Sign out
