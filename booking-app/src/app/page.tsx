@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { UserMenu } from "@/features/auth/UserMenu";
 
 export default function HomePage() {
   return (
@@ -6,6 +7,7 @@ export default function HomePage() {
       <h1 className="text-3xl font-bold">Court Booking</h1>
       <p className="text-muted-foreground">Book a court in a few clicks.</p>
       <Button>Book a court</Button>
+      <UserMenu />
     </main>
   );
 }
